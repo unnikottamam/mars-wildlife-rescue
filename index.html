@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Native Wildlife Patient Data Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="info-panel">
+        <h2 id="species-name">Animal Name</h2>
+        <div class="stat">Category: <span id="cat-name"></span></div>
+        <p id="animal-info"></p>
+    </div>
+
+    <div id="graph-container"></div>
+
+    <div id="dashboard">
+        <div class="dashboard-header">
+            <h1>Wildlife Data</h1>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="chart-section">
+                <h3>Wildlife Data By Category</h3>
+                <div id="pie-chart"></div>
+            </div>
+
+            <div class="table-section">
+                <h3>Detailed Species List</h3>
+                <div id="species-table"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/d3"></script>
+    <script src="https://unpkg.com/3d-force-graph"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
