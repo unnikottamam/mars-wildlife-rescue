@@ -1,0 +1,164 @@
+{
+  "Amphibians": {
+    "scientific_name": "Amphibia",
+    "subcategories": [
+      {
+        "name": "Frogs",
+        "scientific_name": "Anura",
+        "animals": [
+          { "name": "Northern Red-legged Frog", "count": 1 }
+        ]
+      },
+      {
+        "name": "Salamanders",
+        "scientific_name": "Caudata",
+        "animals": [
+          { "name": "Rough-skinned Newt", "count": 1 }
+        ]
+      }
+    ]
+  },
+  "Reptiles": {
+    "scientific_name": "Reptilia",
+    "subcategories": [
+      {
+        "name": "Snakes",
+        "scientific_name": "Serpentes",
+        "animals": [
+          { "name": "Common Garter Snake", "count": 6 }
+        ]
+      },
+      {
+        "name": "Lizards",
+        "scientific_name": "Squamata (Lacertilia)",
+        "animals": [
+          { "name": "Northern Alligator Lizard", "count": 1 }
+        ]
+      }
+    ]
+  },
+  "Mammals": {
+    "scientific_name": "Mammalia",
+    "subcategories": [
+      {
+        "name": "Large Land Mammals",
+        "scientific_name": "Mammalia (various orders)",
+        "animals": [
+          { "name": "Black-tailed Deer", "count": 50 },
+          { "name": "North American Beaver", "count": 4 }
+        ]
+      },
+      {
+        "name": "Medium Land Mammals",
+        "scientific_name": "Carnivora",
+        "animals": [
+          { "name": "Raccoon", "count": 64 },
+          { "name": "North American River Otter", "count": 4 },
+          { "name": "American Mink", "count": 1 }
+        ]
+      },
+      {
+        "name": "Marine Mammals",
+        "scientific_name": "Carnivora (Pinnipedia)",
+        "animals": [
+          { "name": "Harbour Seal", "count": 2 }
+        ]
+      },
+      {
+        "name": "Rodents",
+        "scientific_name": "Rodentia",
+        "animals": [
+          { "name": "Red Squirrel", "count": 14 },
+          { "name": "Fox Squirrel", "count": 1 },
+          { "name": "Northern Flying Squirrel", "count": 1 },
+          { "name": "Deer Mouse", "count": 7 },
+          { "name": "Long-tailed Vole", "count": 6 }
+        ]
+      },
+      {
+        "name": "Shrews",
+        "scientific_name": "Eulipotyphla (Soricidae)",
+        "animals": [
+          { "name": "Pacific Shrew", "count": 1 }
+        ]
+      },
+      {
+        "name": "Bats",
+        "scientific_name": "Chiroptera",
+        "animals": [
+          { "name": "Big Brown Bat", "count": 13 },
+          { "name": "Yuma Myotis", "count": 11 },
+          { "name": "Little Brown Myotis", "count": 7 },
+          { "name": "California Myotis", "count": 1 },
+          { "name": "Long-eared Myotis", "count": 1 },
+          { "name": "Silver-haired Bat", "count": 1 },
+          { "name": "Townsend's Big-eared Bat", "count": 1 }
+        ]
+      }
+    ]
+  },
+  "Birds": {
+    "scientific_name": "Aves",
+    "subcategories": [
+      {
+        "name": "Birds of Prey",
+        "scientific_name": "Accipitriformes, Falconiformes, Strigiformes, Cathartiformes",
+        "animals": [
+          { "name": "Bald Eagle", "count": 50 },
+          { "name": "Barred Owl", "count": 32 },
+          { "name": "Northern Saw-whet Owl", "count": 13 },
+          { "name": "American Barn Owl", "count": 1 },
+          { "name": "Long-eared Owl", "count": 1 },
+          { "name": "Western Screech Owl", "count": 1 },
+          { "name": "Red-tailed Hawk", "count": 4 },
+          { "name": "Sharp-shinned Hawk", "count": 3 },
+          { "name": "Cooper's Hawk", "count": 7 },
+          { "name": "Merlin", "count": 6 },
+          { "name": "American Kestrel", "count": 2 },
+          { "name": "Turkey Vulture", "count": 4 }
+        ]
+      },
+      {
+        "name": "Songbirds",
+        "scientific_name": "Passeriformes",
+        "animals": [
+          { "name": "Pine Siskin", "count": 75 },
+          { "name": "American Robin", "count": 73 },
+          { "name": "Dark-eyed Junco", "count": 35 },
+          { "name": "Spotted Towhee", "count": 30 },
+          { "name": "Purple Finch", "count": 17 },
+          { "name": "Varied Thrush", "count": 13 },
+          { "name": "Chipping Sparrow", "count": 12 },
+          { "name": "White-crowned Sparrow", "count": 11 },
+          { "name": "Golden-crowned Sparrow", "count": 5 },
+          { "name": "Savannah Sparrow", "count": 1 },
+          { "name": "Song Sparrow", "count": 8 },
+          { "name": "Fox Sparrow", "count": 9 },
+          { "name": "House Finch", "count": 6 },
+          { "name": "American Goldfinch", "count": 4 },
+          { "name": "Cedar Waxwing", "count": 6 },
+          { "name": "Chestnut-backed Chickadee", "count": 5 },
+          { "name": "Red-breasted Nuthatch", "count": 4 },
+          { "name": "Brown Creeper", "count": 2 },
+          { "name": "Golden-crowned Kinglet", "count": 3 },
+          { "name": "Ruby-crowned Kinglet", "count": 1 },
+          { "name": "Bewick's Wren", "count": 5 },
+          { "name": "Pacific Wren", "count": 5 },
+          { "name": "Western Flycatcher", "count": 1 },
+          { "name": "Swainson's Thrush", "count": 7 },
+          { "name": "Hermit Thrush", "count": 5 },
+          { "name": "Yellow-rumped Warbler", "count": 7 },
+          { "name": "Yellow Warbler", "count": 4 },
+          { "name": "Orange-crowned Warbler", "count": 3 },
+          { "name": "Common Yellowthroat", "count": 2 },
+          { "name": "Western Tanager", "count": 8 },
+          { "name": "Black-headed Grosbeak", "count": 3 },
+          { "name": "Brown-headed Cowbird", "count": 3 },
+          { "name": "Steller's Jay", "count": 4 },
+          { "name": "Common Raven", "count": 26 },
+          { "name": "American Crow", "count": 24 }
+        ]
+      }
+    ]
+  }
+}
