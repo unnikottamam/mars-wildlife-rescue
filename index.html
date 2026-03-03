@@ -9,13 +9,22 @@
 
 <body>
 
-    <div id="info-panel">
-        <h2 id="species-name">Animal Name</h2>
-        <div class="stat">Category: <span id="cat-name"></span></div>
-        <p id="animal-info"></p>
+    <div id="desktop-layout">
+        <div id="sidebar">
+            <div id="sidebar-default">
+                <h2>Wildlife Data</h2>
+                <p>Hover over a node to explore information about different animal species and their categories.</p>
+            </div>
+            <div id="info-panel" style="display: none;">
+                <h2 id="species-name">Animal Name</h2>
+                <div class="stat">Category: <span id="cat-name"></span></div>
+                <p id="animal-info"></p>
+            </div>
+        </div>
+        <div id="graph-wrapper">
+            <div id="graph-container"></div>
+        </div>
     </div>
-
-    <div id="graph-container"></div>
 
     <div id="dashboard">
         <div class="dashboard-header">

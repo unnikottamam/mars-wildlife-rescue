@@ -6,30 +6,84 @@ body {
   color: #333;
 }
 
-#graph-container {
+#desktop-layout {
+  display: flex;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 40px;
+}
+
+#sidebar {
+  width: 16%;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: #f9f9f9;
+  border-right: 1px solid #ddd;
   height: 100vh;
-  position: relative;
-  background: #fff;
+  overflow-y: auto;
+}
+
+#sidebar-default h2 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+#sidebar-default p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
 }
 
 #info-panel {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  color: #333;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 15px;
-  border-radius: 8px;
-  pointer-events: none;
-  max-width: 300px;
+  position: static;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  max-width: none;
+  border: none;
+  box-shadow: none;
   display: none;
-  border: 1px solid #ddd;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  z-index: 100;
+}
+
+#graph-wrapper {
+  width: 84%;
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+#graph-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* On desktop, hide the floating tooltip since it is in the sidebar */
+@media (min-width: 1024px) {
+  .scene-tooltip {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+}
+
+/* On tablet, hide the sidebar, rely on tooltips */
+@media (max-width: 1023px) {
+  #desktop-layout {
+    flex-direction: column;
+  }
+
+  #sidebar {
+    display: none;
+  }
+
+  #graph-wrapper {
+    width: 100%;
+  }
 }
 
 h2 {
