@@ -1,11 +1,14 @@
-fetch('js/data.json')
+require('../css/style.css');
+
+// Fetch relative to the compiled index.html location
+fetch('data.json')
     .then(res => res.json())
     .then(data => { initGraph(data); initDashboard(data); })
     .catch(err => {
         console.error("Error loading data:", err);
         const div = document.createElement('div');
         Object.assign(div.style, { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: '#ffcccc', padding: '20px', color: '#900' });
-        div.innerText = "Error loading 'js/data.json'. Please use a local server.";
+        div.innerText = "Error loading 'data.json'. Please use a local server.";
         document.body.appendChild(div);
     });
 

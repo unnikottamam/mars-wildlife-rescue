@@ -4,49 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <title>Native Wildlife Patient Data Visualization</title>
-    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="m-0 overflow-x-hidden bg-white text-gray-800">
 
-    <div id="desktop-layout">
-        <div id="sidebar">
+    <div id="desktop-layout" class="flex flex-col lg:flex-row w-full max-w-[1440px] mx-auto">
+        <div id="sidebar"
+            class="hidden lg:block w-[16%] px-5 py-10 box-border bg-gray-50 border-r border-gray-200 h-screen overflow-y-auto">
             <div id="sidebar-default">
-                <h2>Wildlife Data</h2>
-                <p>Hover over a node to explore information about different animal species and their categories.</p>
+                <h2 class="text-2xl text-slate-800 font-semibold mt-0 mb-4">Wildlife Data</h2>
+                <p class="text-[15px] text-gray-600 leading-relaxed">Hover over a node to explore information about
+                    different animal species and their categories.</p>
             </div>
-            <div id="info-panel" style="display: none;">
-                <h2 id="species-name">Animal Name</h2>
-                <div class="stat">Category: <span id="cat-name"></span></div>
-                <p id="animal-info"></p>
+            <div id="info-panel" class="hidden static bg-transparent p-0 border-none shadow-none max-w-none">
+                <h2 id="species-name" class="m-0 mb-2.5 text-xl text-slate-800 font-semibold">Animal Name</h2>
+                <div class="stat text-gray-500 text-sm mb-1.5">Category: <span id="cat-name"></span></div>
+                <p id="animal-info" class="leading-relaxed text-gray-700"></p>
             </div>
         </div>
-        <div id="graph-wrapper">
-            <div id="graph-container"></div>
-        </div>
-    </div>
-
-    <div id="dashboard">
-        <div class="dashboard-header">
-            <h1>Wildlife Data</h1>
-        </div>
-
-        <div class="dashboard-content">
-            <div class="chart-section">
-                <h3>Wildlife Data By Category</h3>
-                <div id="pie-chart"></div>
-            </div>
-
-            <div class="table-section">
-                <h3>Detailed Species List</h3>
-                <div id="species-table"></div>
-            </div>
+        <div id="graph-wrapper" class="w-full lg:w-[84%] lg:h-screen bg-white flex justify-center">
+            <div id="graph-container" class="w-full max-w-[1200px] h-[600px] lg:h-full relative overflow-hidden"></div>
         </div>
     </div>
 
+    <div id="dashboard" class="p-10 max-w-[1200px] mx-auto bg-white">
+        <div class="dashboard-header text-center mb-10">
+            <h1 class="m-0 text-gray-800 text-3xl font-bold">Wildlife Data</h1>
+            <p class="text-gray-500 mt-1.5">Summary of patient data by category and species.</p>
+        </div>
+
+        <div class="dashboard-content flex flex-wrap gap-10">
+            <div class="chart-section flex-1 min-w-[300px] bg-gray-50 p-5 rounded-xl flex flex-col items-center">
+                <h3 class="mt-0 text-gray-700 text-lg font-semibold mb-4">Wildlife Data By Category</h3>
+                <div id="pie-chart" class="sticky top-5"></div>
+            </div>
+
+            <div class="table-section flex-[2] min-w-[400px]">
+                <h3 class="mt-0 text-gray-700 text-lg font-semibold mb-4">Detailed Species List</h3>
+                <div id="species-table" class="w-full">
+                    <!-- Table injected by JS will use basic Tailwind styling or rely on its own -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Move scripts to use bundled version in dist -->
     <script src="https://unpkg.com/d3"></script>
     <script src="https://unpkg.com/3d-force-graph"></script>
-    <script src="js/script.js"></script>
+    <script src="dist/bundle.js"></script>
 </body>
 
 </html>
