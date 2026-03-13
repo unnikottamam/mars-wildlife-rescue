@@ -17,8 +17,9 @@
                     different animal species and their categories.</p>
             </div>
             <div id="info-panel" class="hidden static bg-transparent p-0 border-none shadow-none max-w-none">
-                <div class="mb-4 aspect-video w-full bg-stone-200 rounded-md overflow-hidden flex items-center justify-center border border-stone-300">
-                    <span class="text-stone-400 text-sm font-medium">Photo Proxy</span>
+                <div id="proxy-container" class="mb-4 aspect-video w-full bg-stone-200 rounded-md overflow-hidden flex items-center justify-center border border-stone-300">
+                    <img id="animal-photo" src="" alt="Animal Photo" class="w-full h-full object-cover hidden" />
+                    <span id="proxy-fallback-text" class="text-stone-400 text-sm font-medium">Photo Proxy</span>
                 </div>
                 <h2 id="species-name" class="m-0 mb-1.5 text-xl text-slate-800 font-semibold">Animal Name</h2>
                 <div class="stat text-gray-500 text-sm mb-1"><span id="cat-nested-name">Category > Subcategory</span></div>

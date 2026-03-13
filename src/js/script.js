@@ -1,6 +1,7 @@
 require('../css/style.css');
 
 const DUMMY_DESCRIPTION = "Aliquam at lectus felis. Aliquam vitae tortor sed mi ultricies finibus. Ut lobortis, ipsum a accumsan aliquam, urna neque lobortis neque, varius rutrum tellus arcu vitae arcu. Fusce ultrices a eros vitae elementum. Aenean et neque ut odio tempus vehicula. Maecenas ac sollicitudin enim. Donec congue finibus ligula quis luctus.";
+const DUMMY_IMAGE = "https://placehold.co/600x400/e7e5e4/a8a29e";
 
 // Fetch relative to the compiled index.html location
 fetch('data-extended.json')
@@ -42,7 +43,7 @@ function initGraph(data) {
         g.subcategories.forEach(sub => {
             const subcatName = sub.name;
             const subcatId = `Subcat-${g.category}-${subcatName}`;
-            
+
             const subcatCount = sub.animals.reduce((s, p) => s + p.count, 0);
 
             // Subcategory Node
@@ -54,23 +55,23 @@ function initGraph(data) {
             // Link Subcategory to Individual Patients
             sub.animals.forEach(p => {
                 const nodeSize = p.count === 1 ? 0.2 : (Math.log1p(p.count) * 1.25);
-                
+
                 // If description/lorem ipsum is added later to patient, map it here
                 const pDesc = p.description || DUMMY_DESCRIPTION;
 
-                nodes.push({ 
-                    id: p.name, 
-                    name: p.name, 
-                    group: "Patient", 
-                    color: '#d6d3d1', 
-                    val: nodeSize, 
-                    info: pDesc, 
-                    count: p.count, 
+                nodes.push({
+                    id: p.name,
+                    name: p.name,
+                    group: "Patient",
+                    color: '#d6d3d1',
+                    val: nodeSize,
+                    info: pDesc,
+                    count: p.count,
                     img: p.image || null,
-                    tooltipText: `${p.name}, ${g.category} > ${subcatName}, Count: ${p.count}`, 
-                    breadcrumb: `${g.category} > ${subcatName}` 
+                    tooltipText: `${p.name}, ${g.category} > ${subcatName}, Count: ${p.count}`,
+                    breadcrumb: `${g.category} > ${subcatName}`
                 });
-                
+
                 links.push({ source: subcatId, target: p.name, color: '#d6d3d1' });
             });
         });
@@ -140,7 +141,7 @@ function drawPieChart(data) {
     const w = 300, h = 300, r = Math.min(w, h) / 2;
     // Clear out pie chart inside just in case it's redrawing.
     const pieContainer = document.getElementById("pie-chart");
-    if(pieContainer) pieContainer.innerHTML = '';
+    if (pieContainer) pieContainer.innerHTML = '';
 
     const svg = d3.select("#pie-chart").append("svg").attr("width", w).attr("height", h).append("g").attr("transform", `translate(${w / 2},${h / 2})`);
     const pie = d3.pie().value(d => d.value);
@@ -154,7 +155,7 @@ function drawPieChart(data) {
 function drawTable(data) {
     const div = document.getElementById('species-table');
     let all = [];
-    
+
     Object.keys(data).forEach(catKey => {
         const catColor = catKey === 'Birds' ? '#E91E63' : (catKey === 'Mammals' ? '#2196F3' : (catKey === 'Reptiles' ? '#FF9800' : '#4CAF50'));
         data[catKey].subcategories.forEach(sub => {
@@ -174,21 +175,33 @@ const speciesName = document.getElementById("species-name");
 const catNestedName = document.getElementById("cat-nested-name");
 const animalCount = document.getElementById("animal-count");
 const animalInfo = document.getElementById("animal-info");
+const animalPhoto = document.getElementById("animal-photo");
+const proxyFallbackText = document.getElementById("proxy-fallback-text");
 
 function updateInfoPanel(n) {
     if (n && n.group !== 'Root') {
         if (sidebarDefault) sidebarDefault.style.display = "none";
         infoPanel.style.display = "block";
         infoPanel.style.opacity = "1";
-        
+
         speciesName.innerText = n.name;
         catNestedName.innerText = n.breadcrumb || "Unknown";
-        
+
+        // Handle Photo Logic
         if (n.group === "Patient") {
+            const photoSrc = n.img || `${DUMMY_IMAGE}?text=${n.name}`;
+            animalPhoto.src = photoSrc;
+            animalPhoto.classList.remove("hidden");
+            proxyFallbackText.classList.add("hidden");
+
             animalCount.innerText = n.count;
             // Use specific info string that maps to JSON description proxy
             animalInfo.innerHTML = n.info;
         } else if (n.group === "Subcategory" || n.group === "Category") {
+            // Hide image for categories/subcategories and show proxy fallback or empty
+            animalPhoto.classList.add("hidden");
+            proxyFallbackText.classList.remove("hidden");
+
             animalCount.innerText = n.totalPatients;
             animalInfo.innerHTML = n.info.replace("|", "<br>");
         }
